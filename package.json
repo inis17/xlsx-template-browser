@@ -1,9 +1,9 @@
 {
   "name": "xlsx-template-browser",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "On-the-fly generation of .xlsx (Excel) files directly within the browser using templates constructed in Excel.",
   "main": "./dist/index",
-  "types": "dist/*.d.ts",
+  "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
