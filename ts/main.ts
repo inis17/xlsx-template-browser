@@ -46,9 +46,9 @@ async function replaceInTemplate(template: ArrayBuffer, data: object) {
     // Get all rich format tags
     const r = stringItem.querySelector('r')
     if (r) {
-      const xmlString = stringItem.innerHTML
-      const newString = xmlString.replace(globalAccessorRegex, s => valueToString(getByNotation(data, s.replace(/\$\{|}/g, ''))))
-      stringItem.innerHTML = newString
+      // Placeholders are replaced in the text of each run, so a value is never parsed as markup
+      const replace = (text: string) => text.replace(globalAccessorRegex, s => valueToString(getByNotation(data, s.replace(/\$\{|}/g, ''))))
+      stringItem.querySelectorAll('t').forEach(t => { if (t.textContent) t.textContent = replace(t.textContent) })
       newSharedStrings.push(stringItem)
       valuesToReplace[i] = { value: newSharedStrings.length - 1, cellType: 's' }
       return
